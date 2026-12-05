@@ -1,19 +1,11 @@
-Footage pool: {'minecraft': {'videos': 0, 'hours': 0.0, 'unused_hours': 0.0}, 'roblox': {'videos': 0, 'hours': 0.0, 'unused_hours': 0.0}}
-Pool low for ['minecraft', 'roblox'] - searching for more Creative Commons gameplay
-Pool: +402 new Creative Commons videos, 402 total
-Footage pool now: {'minecraft': {'videos': 224, 'hours': 140.4, 'unused_hours': 140.4}, 'roblox': {'videos': 178, 'hours': 78.9, 'unused_hours': 78.9}}
+Footage pool: {'minecraft': {'videos': 224, 'hours': 140.4, 'unused_hours': 140.4}, 'roblox': {'videos': 178, 'hours': 78.9, 'unused_hours': 78.9}}
 
 === SHORT | Minecraft | need 4 moments ===
-  download failed (wM4rjuWCo20 @166, client default): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client web_safari): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client tv_simply): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client tv): ERROR: [youtube] wM4rjuWCo20: The page needs to be reloaded.
-  download failed (wM4rjuWCo20 @166, client mweb): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client web_embedded): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client android_vr): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  download failed (wM4rjuWCo20 @166, client ios): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
-  !! every player client was blocked; YouTube is blocking this runner
-  downloaded 0/8 clips
+  download works with player client: default
+  downloaded 8/8 clips
+  !! clip review failed, dropping this batch: OpenAI account has no credit left (insufficient_quota). Add billing credit or add a free GEMINI_API_KEY secret.
+  reviewed clips 1-8: kept 0
+  kept 0 clips, rejected 8 (not kid-safe / boring / wrong game)
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -21,7 +13,7 @@ Traceback (most recent call last):
     main()
   File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 291, in main
     make_video(game, cmd.lower(), config.WORK, when, upload)
-  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 69, in make_video
-    raise RuntimeError(f"Only {len(items)} clips downloaded; not enough for a {mode}.")
-RuntimeError: Only 0 clips downloaded; not enough for a short.
-result: failure | Sat Dec  5 21:08:03 UTC 2026
+  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 82, in make_video
+    raise RuntimeError("Fewer than 3 usable clips for the Short.")
+RuntimeError: Fewer than 3 usable clips for the Short.
+result: failure | Sat Dec  5 21:12:11 UTC 2026
