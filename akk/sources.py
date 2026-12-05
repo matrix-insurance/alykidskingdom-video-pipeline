@@ -261,6 +261,9 @@ def _cookies():
     return ["--cookies", str(p)]
 
 
+_CLIENT = {}
+
+
 def fetch(seg, out_dir):
     """Download only the needed part of the source (720p). Returns the clip path or None."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -273,19 +276,28 @@ def fetch(seg, out_dir):
                         "-t", str(seg["end"] - seg["start"] + pad), "-c:v", "libx264", "-preset", "veryfast",
                         "-crf", "20", "-c:a", "aac", str(out)], check=True)
         return out
-    cmd = ["yt-dlp", "--quiet", "--no-warnings", "--no-playlist", "--retries", "3",
-           "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b",
-           "--merge-output-format", "mp4",
-           "--download-sections", f"*{max(0, seg['start'] - pad)}-{seg['end'] + pad}",
-           "-o", str(out), *(_cookies()), seg["url"]]
-    for attempt in range(2):
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    if _CLIENT.get("blocked"):
+        return None
+    base = ["yt-dlp", "--quiet", "--no-warnings", "--no-playlist", "--retries", "3",
+            "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b",
+            "--merge-output-format", "mp4",
+            "--download-sections", f"*{max(0, seg['start'] - pad)}-{seg['end'] + pad}",
+            "-o", str(out), *(_cookies())]
+    # different YouTube player clients; the first that is not bot-blocked wins and is remembered
+    clients = [None, "web_safari", "tv_simply", "tv", "mweb", "web_embedded", "android_vr", "ios"]
+    if _CLIENT.get("ok") in clients:
+        clients.remove(_CLIENT["ok"])
+        clients.insert(0, _CLIENT["ok"])
+    for client in clients:
+        extra = ["--extractor-args", f"youtube:player_client={client}"] if client else []
+        r = subprocess.run(base + extra + [seg["url"]], capture_output=True, text=True, timeout=600)
         if r.returncode == 0 and out.exists() and out.stat().st_size > 50_000:
+            if _CLIENT.get("ok") != client:
+                print(f"  download works with player client: {client or 'default'}")
+            _CLIENT["ok"] = client
             return out
-        err = (r.stderr or r.stdout)[-400:]
-        print(f"  download failed ({seg['id']} @{seg['start']}): {err.strip()}")
-        if "Sign in to confirm" in err or "bot" in err.lower():
-            print("  !! YouTube is blocking this runner. Add the YTDLP_COOKIES secret (see README).")
-            return None
-        time.sleep(5)
+        err = (r.stderr or r.stdout)[-300:].strip()
+        print(f"  download failed ({seg['id']} @{int(seg['start'])}, client {client or 'default'}): {err[:160]}")
+    print("  !! every player client was blocked; YouTube is blocking this runner")
+    _CLIENT["blocked"] = True
     return None

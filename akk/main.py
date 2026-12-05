@@ -59,7 +59,7 @@ def make_video(game, mode, work_root, release=None, upload=False):
     if not DRY:
         ok = sources.recheck_license({s["id"] for s in segs})
         segs = [s for s in segs if s["id"] in ok]
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(1 if not sources._CLIENT.get("ok") else 4) as ex:
         paths = list(ex.map(lambda s: sources.fetch(s, work / "clips"), segs))
     items = [{**s, "clip": p, "seconds": secs} for s, p in zip(segs, paths) if p]
     sources.mark_used(segs)  # downloaded or not, do not try the same part again tomorrow
