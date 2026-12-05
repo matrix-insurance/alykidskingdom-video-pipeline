@@ -148,3 +148,89 @@ def _finish(kind, title, desc, video, thumb, length, release, upload, info):
     write_review(result, pkg, desc, video.parent)
     print(f"  FINAL {kind}: {title} | {length / 60:.1f} min")
     return result
+
+
+# ------------------------------------------------------------------ other viral ASMR formats
+
+FORMAT_META = {
+    "ring": {"titles": ["Can the Ball Escape the Rings? Satisfying ASMR", "Ball Escapes Spinning Rings! ASMR",
+                        "Will It Escape? Satisfying Ring Escape"], "thumb": ["CAN IT ESCAPE?", "ESCAPE!"],
+             "desc": "A bouncing ball tries to escape spinning rainbow rings! Every bounce plays a calm bell note."},
+    "grow": {"titles": ["The Ball Grows Every Bounce! Satisfying ASMR", "Bigger Every Bounce! Relaxing ASMR",
+                        "How Big Can It Get? Satisfying Bounce"], "thumb": ["HOW BIG?", "IT GROWS!"],
+             "desc": "A little ball grows bigger every time it bounces, until it fills the whole circle!"},
+    "battle": {"titles": ["Which Color Wins? Color Battle ASMR", "Color Battle: Pick Your Team!",
+                          "Satisfying Color Battle, Who Wins?"], "thumb": ["WHO WINS?", "PICK A COLOR!"],
+               "desc": "Colors battle to paint the board. Pick a team and cheer! Soft ASMR ticks on every hit."},
+}
+ALL_FORMATS = ["ring", "grow", "battle", "marble"]
+
+
+def make_format_short(fmt, work_root, release=None, upload=False, seed=None):
+    if fmt == "marble":
+        return make_short(work_root, release, upload, seed)
+    from . import asmr
+    seed = seed if seed is not None else random.randrange(10**9)
+    rng = random.Random(seed)
+    stamp = datetime.now(PKT).strftime("%Y-%m-%d-%H%M%S")
+    work = work_root / f"{stamp}-{fmt}-short"
+    work.mkdir(parents=True, exist_ok=True)
+    print(f"\n=== {fmt.upper()} SHORT | seed {seed} ===")
+    out = work / f"{fmt}-short.mp4"
+    res = asmr.FORMATS[fmt](out, work, seed, True, 58)
+    meta = FORMAT_META[fmt]
+    thumb = work / "thumbnail.jpg"
+    thumbs.thumbnail(res["thumb"], rng.choice(meta["thumb"]), "asmr", thumb, size=(config.SW, config.SH))
+    title = rng.choice(meta["titles"]) + " #shorts"
+    desc = (f"{meta['desc']}\n\nResult: {res['summary']}.\nMade by Aly Kids Kingdom, every animation and sound is "
+            "our own.\n\n#satisfying #asmr #kids #relaxing #shorts")
+    return _finish("short", title, desc, out, thumb, res["length"], release, upload, {"format": fmt, "seed": seed})
+
+
+def make_mix_long(work_root, release=None, upload=False, seed=None):
+    """15+ minute 16:9 compilation that mixes every format (ring, grow, battle, marble race)."""
+    from . import asmr
+    seed = seed if seed is not None else random.randrange(10**9)
+    rng = random.Random(seed)
+    stamp = datetime.now(PKT).strftime("%Y-%m-%d-%H%M%S")
+    work = work_root / f"{stamp}-asmr-long"
+    work.mkdir(parents=True, exist_ok=True)
+    target = config.LONG_MINUTES * 60
+    print(f"\n=== ASMR COMPILATION | seed {seed} | target {target / 60:.0f} min ===")
+    order = []
+    while len(order) < 40:
+        batch = ALL_FORMATS[:]
+        rng.shuffle(batch)
+        order += batch
+    parts, total, thumb_src = [], 0.0, None
+    for k, fmt in enumerate(order, 1):
+        p = work / f"part_{k:02d}.mp4"
+        sd = rng.randrange(10**9)
+        if fmt == "marble":
+            res = marble.race(p, work, sd, vertical=False, title="MARBLE RACE", round_label="WHO WINS?",
+                              n_marbles=10, max_seconds=80)
+        else:
+            res = asmr.FORMATS[fmt](p, work, sd, False, 70)
+        thumb_src = thumb_src or res["thumb"]
+        parts.append(p)
+        total += res["length"]
+        print(f"  part {k}: {fmt} ({res['length']:.0f}s) | total {total / 60:.1f} min")
+        if total >= target:
+            break
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    out = work / "satisfying-asmr-compilation.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
+    for p in parts:
+        p.unlink(missing_ok=True)
+    length = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                            "-of", "default=nw=1:nk=1", str(out)]))
+    thumb = work / "thumbnail.jpg"
+    thumbs.thumbnail(thumb_src, rng.choice(["SO SATISFYING!", "RELAX AND WATCH", "WHO WINS?"]), "asmr", thumb)
+    title = rng.choice(["Most Satisfying ASMR Videos for Kids | {m} Minutes", "Relaxing Satisfying Animations | ASMR {m} Min",
+                        "Satisfying Bounce, Escape and Color Battle | {m} Minutes ASMR"]).format(m=int(length // 60))
+    desc = ("Relax and watch! Balls escaping spinning rings, a ball that grows every bounce, color battles and marble "
+            "races, all with calm ASMR sounds.\n\nMade by Aly Kids Kingdom, every animation and sound is our own."
+            "\n\n#satisfying #asmr #kids #relaxing #marblerace")
+    return _finish("long", title, desc, out, thumb, length, release, upload, {"parts": len(parts), "seed": seed})

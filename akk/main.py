@@ -201,12 +201,17 @@ def ensure_pool():
 def marble_daily(upload):
     from . import marble_videos as mv
     shorts_at, longs_at = release_slots(1)
-    plan = [("long", longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
-           [("short", shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
+    day = datetime.now(PKT).toordinal()
+    fmts = mv.ALL_FORMATS[:]
+    random.Random(day).shuffle(fmts)
+    fmts = [f for f in fmts if f != "marble"][:config.SHORTS_PER_DAY] if day % 3 else fmts[:config.SHORTS_PER_DAY]
+    plan = [("long", None, longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
+           [("short", fmts[i % len(fmts)], shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
     done, failed = [], []
-    for kind, when in plan:
+    for kind, fmt, when in plan:
         try:
-            done.append((mv.make_long if kind == "long" else mv.make_short)(config.WORK, when, upload))
+            done.append(mv.make_mix_long(config.WORK, when, upload) if kind == "long"
+                        else mv.make_format_short(fmt, config.WORK, when, upload))
         except Exception as e:
             traceback.print_exc()
             failed.append(f"{kind}: {str(e)[:200]}")
@@ -289,6 +294,13 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
+    elif cmd in ("RING", "GROW", "BATTLE", "MIXLONG"):
+        from . import marble_videos as mv
+        shorts_at, longs_at = release_slots(1)
+        if cmd == "MIXLONG":
+            mv.make_mix_long(config.WORK, longs_at[0], upload)
+        else:
+            mv.make_format_short(cmd.lower(), config.WORK, shorts_at[0], upload)
     elif cmd in ("MSHORT", "MLONG", "MARBLE"):
         from . import marble_videos as mv
         shorts_at, longs_at = release_slots(1)

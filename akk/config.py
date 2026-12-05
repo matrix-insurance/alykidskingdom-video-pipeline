@@ -28,7 +28,7 @@ GAMES = {
     },
 }
 
-BADGES = {"marble": ("Marble Race", "#38b6ff")}
+BADGES = {"marble": ("Marble Race", "#38b6ff"), "asmr": ("Satisfying ASMR", "#ff4f9a")}
 CONTENT = os.environ.get("CONTENT", "marble")  # marble (original, no downloads) or gameplay
 
 # Daily output (change in repo Variables without touching code)
