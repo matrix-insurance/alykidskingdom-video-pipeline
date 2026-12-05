@@ -5,6 +5,7 @@
   python -m akk.main --cmd LONG  --game minecraft
   python -m akk.main --cmd POOL             search for new Creative Commons gameplay
   python -m akk.main --cmd STATS            how much unused footage is left
+  python -m akk.main --cmd CHANNEL          check the YouTube login is Aly Kids Kingdom
   python -m akk.main --cmd DRYRUN           offline render test with generated footage (no APIs)
 """
 import argparse
@@ -141,11 +142,14 @@ def make_video(game, mode, work_root, release=None, upload=False):
               "clips": [{k: c[k] for k in ("id", "start", "end", "channel", "url", "scene", "line", "hype")}
                         for c in kept]}
     if upload and not DRY:
-        from . import upload as up
         when = release.strftime("%Y-%m-%dT%H:%M") if release else None
+        if os.environ.get("UPLOADER", "youtube") == "zernio":
+            from . import upload as up
+        else:
+            from . import youtube as up
         post_id, url = up.upload(str(final), str(thumb), pkg["title"], description, pkg.get("tags", []),
                                  scheduled_for=when)
-        result.update(zernio_post=post_id, youtube_url=url)
+        result.update(upload_id=post_id, youtube_url=url)
     write_review(result, pkg, description, work)
     return result
 
@@ -162,7 +166,7 @@ def write_review(result, pkg, description, work):
              f"- Type: {result['mode']} | Game: {config.GAMES[result['game']]['label']} | Length: "
              f"{result['length_sec'] / 60:.1f} min",
              f"- Goes public: {rel_txt}",
-             f"- Zernio post: {result.get('zernio_post', '-')}",
+             f"- YouTube: {result.get('youtube_url') or 'not uploaded'}",
              f"- Video download: GitHub > Actions > this run > Artifacts > videos (file `{result['file']}`)", "",
              "## Thumbnail text", pkg["thumb_text"], "", "## Description", "```", description, "```", "",
              "## Tags", ", ".join(pkg.get("tags", [])), "", "## Commentary, clip by clip"]
@@ -252,7 +256,7 @@ def main():
     ap.add_argument("--game", default="")
     a = ap.parse_args()
     cmd = (a.cmd or "DAILY").strip().upper()
-    upload = os.environ.get("UPLOAD", "true").lower() == "true"
+    upload = (os.environ.get("UPLOAD", "true").lower() == "true" and os.environ.get("UPLOADER", "youtube") != "none")
     game = a.game.strip().lower() or random.choice(list(config.GAMES))
     if cmd == "DAILY":
         daily(upload)
@@ -266,9 +270,12 @@ def main():
         print(sources.pool_stats())
     elif cmd == "STATS":
         print(sources.pool_stats())
-        if os.environ.get("ZERNIO_API_KEY"):
-            from . import upload as up
-            up.list_accounts()
+        if os.environ.get("YT_REFRESH_TOKEN"):
+            from . import youtube
+            youtube.channel()
+    elif cmd == "CHANNEL":  # check which channel the YouTube login points to
+        from . import youtube
+        youtube.channel()
     elif cmd == "DRYRUN":
         dryrun()
     else:

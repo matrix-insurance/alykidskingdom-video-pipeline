@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "DAILY (3 Shorts + 2 long), SHORT, LONG, POOL (find footage), STATS"
+        description: "DAILY (3 Shorts + 2 long), SHORT, LONG, POOL (find footage), STATS, CHANNEL"
         required: false
         default: "DAILY"
       game:
@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       upload:
-        description: "Schedule on YouTube through Zernio"
+        description: "Upload and schedule on YouTube"
         type: boolean
         default: true
   push:
@@ -56,6 +56,11 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          UPLOADER: ${{ vars.UPLOADER || 'youtube' }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
           ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ vars.ZERNIO_YOUTUBE_ACCOUNT_ID }}

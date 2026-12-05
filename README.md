@@ -11,12 +11,12 @@ par chalta hai, aap ko game khelna nahi parta:
 3. **Commentary:** jo screen par asal mein ho raha hai us par Gemini cheerful English commentary likhta hai, phir
    free edge-tts awaaz (`en-US-AnaNeural`). Bounce wale rangeen captions, original music (`assets/music`, khud banaya hua).
 4. **Packaging:** title, description, tags, thumbnail (asli frame + bara text), long videos mein intro/outro card.
-5. **Upload:** Zernio ke zariye YouTube par scheduled, **Made for Kids** aur Gaming category ke saath.
+5. **Upload:** seedha YouTube Data API se (Zernio nahi), scheduled, **Made for Kids** aur Gaming category ke saath.
 
 ## Roz ka schedule
 | Kab | Kya |
 |---|---|
-| Rozana 7:00 PM Pakistan | 2 long + 3 Shorts bante hain aur Zernio mein schedule hote hain |
+| Rozana 7:00 PM Pakistan | 2 long + 3 Shorts bante hain aur YouTube Studio mein scheduled (private + publish time) upload hote hain |
 | Agle din (US Eastern) | Shorts: 8 AM, 1 PM, 7 PM. Long: 10 AM, 4 PM (Pakistan: 6 PM, 11 PM, 5 AM / 8 PM, 2 AM) |
 
 Har video ke public hone se pehle kam az kam ~12 ghante review ke liye hain.
@@ -24,25 +24,55 @@ Har video ke public hone se pehle kam az kam ~12 ghante review ke liye hain.
 ## Review
 - `output/<date>/*.md`: title, release time, description (credits ke saath), clip by clip commentary aur source link.
 - Video download: Actions > run > **Artifacts** > `videos` (14 din).
-- Pasand nahi? Release se pehle Zernio dashboard (Scheduled posts) se delete kar dein.
+- Pasand nahi? Release se pehle YouTube Studio > Content mein video delete ya edit kar dein.
 
 ## Secrets (Settings > Secrets and variables > Actions > New repository secret)
-| Secret | Zaroori? | Kahan se |
-|---|---|---|
-| `YOUTUBE_API_KEY` | Haan | Google Cloud Console > YouTube Data API v3 enable > Credentials > API key. **Sirf footage dhoondne** ke liye. |
-| `GEMINI_API_KEY` | Haan | aistudio.google.com > Get API key (naye project mein, taake baqi channels ka free quota alag rahe) |
-| `ZERNIO_API_KEY` | Haan | Zernio dashboard > API keys. Zernio mein **@alykidskingdom** channel connect hona chahiye. |
-| `GEMINI_API_KEY_2` | Nahi | doosre Google project ki key, quota khatam ho to kaam aati hai |
-| `YTDLP_COOKIES` | Agar zaroorat pare | Agar log mein "Sign in to confirm you're not a bot" aaye: ek **alag/khaali** Google account se YouTube cookies (Netscape cookies.txt) export kar ke yahan paste karein. Apna main account use na karein. |
+| Secret | Kya hai |
+|---|---|
+| `YOUTUBE_API_KEY` | Footage dhoondne ke liye API key |
+| `GEMINI_API_KEY` | aistudio.google.com > Get API key |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | Upload ke liye OAuth client (neeche step 2) |
+| `YT_REFRESH_TOKEN` | Aly Kids Kingdom channel ka login token (neeche step 3) |
+| `YTDLP_COOKIES` | Sirf agar log mein "Sign in to confirm you're not a bot" aaye (alag/khaali Google account ki cookies) |
 
-OpenAI key aur Twitch key ki **zaroorat nahi**. YouTube API key se upload nahi hota (us ke liye channel login chahiye), is liye upload Zernio karta hai, jaise aapke baqi channels mein.
+## YouTube upload setup (ek dafa, ~15 minute)
+**1. Google Cloud project:** console.cloud.google.com > naya project "AKK Uploader" > APIs & Services > Library >
+**YouTube Data API v3** > Enable. Isi project mein Credentials > Create credentials > API key = `YOUTUBE_API_KEY`.
 
-Optional **Variables** (Variables tab): `SHORTS_PER_DAY` (3), `LONGS_PER_DAY` (2), `LONG_MINUTES` (15),
-`VOICE` (edge-tts voice), `TTS_ENGINE` (`edge` ya `gemini`), `GAME_AUDIO_VOLUME` (0.0 = game ki asli awaaz band),
-`MADE_FOR_KIDS` (true), `ZERNIO_YOUTUBE_ACCOUNT_ID`.
+**2. OAuth consent + client:**
+- APIs & Services > **OAuth consent screen** (Google Auth Platform) > External > app name "AKK Uploader", apni email.
+- Audience mein **Publish app** dabayein taake status **In production** ho. *Testing* par token 7 din mein expire ho jata hai.
+- Clients > Create client > type **Web application** > Authorized redirect URIs mein yeh daalein:
+  `https://developers.google.com/oauthplayground`
+- Client ID = `YT_CLIENT_ID`, Client secret = `YT_CLIENT_SECRET`.
+
+**3. Refresh token (Aly Kids Kingdom channel ke liye):**
+- developers.google.com/oauthplayground kholein > upar right ⚙️ > **Use your own OAuth credentials** tick > Client ID aur secret paste.
+- Left mein "Input your own scopes" box mein likhein:
+  `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+- **Authorize APIs** > apni Google ID chunein > **"Choose an account or brand account"** screen par **Aly Kids Kingdom** chunein.
+  "Google hasn't verified this app" aaye to Advanced > Go to AKK Uploader (unsafe) > Continue. Yeh aap ki apni app hai.
+- **Exchange authorization code for tokens** > `Refresh token` copy kar ke `YT_REFRESH_TOKEN` secret mein daalein.
+
+**4. Check:** Actions > Run workflow > cmd `CHANNEL`. Log mein `YouTube channel for this token: Aly Kids Kingdom` aana chahiye.
+Ghalat channel ho to pipeline upload nahi karegi, step 3 dobara karein.
+
+**5. YouTube API audit (zaroori):** Google ka qanoon hai ke naye, unverified project se API se upload hui har video
+**private lock** rehti hai. Is liye project ka free audit form bharein:
+https://support.google.com/youtube/contact/yt_api_form (option: audit / compliance). Bata dein ke yeh aap ki apni
+channel ke liye internal upload tool hai. Approval mein kuch din se kuch hafte lag sakte hain. Tab tak videos private
+upload hongi; inhein Studio se public nahi kiya ja sakta to tab tak Actions > Artifacts se video download kar ke
+khud upload karein (title/description `output/` wali REVIEW file mein ready hain), ya Variables mein `UPLOADER` = `none` rakhein.
+
+Optional **Variables**: `SHORTS_PER_DAY` (3), `LONGS_PER_DAY` (2), `LONG_MINUTES` (15), `VOICE`, `TTS_ENGINE`
+(`edge`/`gemini`), `GAME_AUDIO_VOLUME` (0.0), `MADE_FOR_KIDS` (true), `YT_CHANNEL_ID` (channel ID se pakka match),
+`UPLOADER` (`youtube` / `none` / `zernio`).
+
+Quota: naye project ko roz 100 uploads aur 10,000 units milte hain; humein roz 5 uploads chahiye, kaafi hai.
+Custom thumbnail ke liye channel phone-verified hona chahiye (youtube.com/verify).
 
 ## Manual chalana
-- Actions > **Aly Kids Kingdom** > Run workflow > cmd: `DAILY`, `SHORT`, `LONG`, `POOL` (nayi footage dhoondo), `STATS`.
+- Actions > **Aly Kids Kingdom** > Run workflow > cmd: `DAILY`, `SHORT`, `LONG`, `POOL` (nayi footage dhoondo), `STATS`, `CHANNEL`.
   Pehli dafa **`POOL`** chalayen, phir **`SHORT`** with upload off, video check karein.
 - Ya `triggers/run.txt` ki pehli line mein likh kar commit karein, jaise `SHORT roblox`.
 - Ghar par test (koi API nahi): `DRYRUN=1 python -m akk.main --cmd DRYRUN`
