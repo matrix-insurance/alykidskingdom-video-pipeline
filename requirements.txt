@@ -4,3 +4,5 @@ pillow>=10.0
 numpy>=1.26
 json-repair>=0.30
 yt-dlp>=2025.11.12
+pygame>=2.6
+pymunk>=7.0

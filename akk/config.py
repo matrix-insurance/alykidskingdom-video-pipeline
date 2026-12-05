@@ -28,6 +28,9 @@ GAMES = {
     },
 }
 
+BADGES = {"marble": ("Marble Race", "#38b6ff")}
+CONTENT = os.environ.get("CONTENT", "marble")  # marble (original, no downloads) or gameplay
+
 # Daily output (change in repo Variables without touching code)
 SHORTS_PER_DAY = int(os.environ.get("SHORTS_PER_DAY", "3"))
 LONGS_PER_DAY = int(os.environ.get("LONGS_PER_DAY", "2"))

@@ -50,12 +50,14 @@ def _badge(img, game):
     d = ImageDraw.Draw(img)
     W, H = img.size
     s = W / 1280
-    label = config.GAMES[game]["label"].upper()
+    label, color = (config.GAMES[game]["label"], config.GAMES[game]["color"]) if game in config.GAMES \
+        else config.BADGES[game]
+    label = label.upper()
     f = _font(int(44 * s))
     tw = d.textbbox((0, 0), label, font=f)[2]
     x0, y0 = int(28 * s), int(26 * s)
     d.rounded_rectangle([x0, y0, x0 + tw + int(44 * s), y0 + int(74 * s)], radius=int(20 * s),
-                        fill=config.GAMES[game]["color"], outline=WHITE, width=max(3, int(5 * s)))
+                        fill=color, outline=WHITE, width=max(3, int(5 * s)))
     d.text((x0 + int(22 * s), y0 + int(37 * s)), label, font=f, fill=WHITE, anchor="lm", stroke_width=max(2, int(3 * s)),
            stroke_fill=INK)
     brand = "ALY KIDS KINGDOM"

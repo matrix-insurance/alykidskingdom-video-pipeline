@@ -6,6 +6,7 @@
   python -m akk.main --cmd POOL             search for new Creative Commons gameplay
   python -m akk.main --cmd STATS            how much unused footage is left
   python -m akk.main --cmd CHANNEL          check the YouTube login is Aly Kids Kingdom
+  python -m akk.main --cmd MSHORT / MLONG    one marble race Short / one marble tournament
   python -m akk.main --cmd DRYRUN           offline render test with generated footage (no APIs)
 """
 import argparse
@@ -163,7 +164,7 @@ def write_review(result, pkg, description, work):
         r = datetime.fromisoformat(rel)
         rel_txt = f"{r.strftime('%a %d %b, %I:%M %p')} US Eastern = {r.astimezone(PKT).strftime('%a %I:%M %p')} Pakistan"
     lines = [f"# {result['title']}", "",
-             f"- Type: {result['mode']} | Game: {config.GAMES[result['game']]['label']} | Length: "
+             f"- Type: {result['mode']} | Game: {(config.GAMES.get(result['game']) or {'label': 'Marble Race'})['label']} | Length: "
              f"{result['length_sec'] / 60:.1f} min",
              f"- Goes public: {rel_txt}",
              f"- YouTube: {result.get('youtube_url') or 'not uploaded'}",
@@ -179,7 +180,7 @@ def write_review(result, pkg, description, work):
     path = out / f"{slug(result['title'])}-{result['mode']}.md"
     path.write_text("\n".join(lines) + "\n")
     render.save_meta(work / "result.json", result)
-    print("  review file:", path.relative_to(config.ROOT))
+    print("  review file:", path)
 
 
 # ---------------------------------------------------------------- daily plan
@@ -197,7 +198,30 @@ def ensure_pool():
         print("Footage pool now:", sources.pool_stats())
 
 
+def marble_daily(upload):
+    from . import marble_videos as mv
+    shorts_at, longs_at = release_slots(1)
+    plan = [("long", longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
+           [("short", shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
+    done, failed = [], []
+    for kind, when in plan:
+        try:
+            done.append((mv.make_long if kind == "long" else mv.make_short)(config.WORK, when, upload))
+        except Exception as e:
+            traceback.print_exc()
+            failed.append(f"{kind}: {str(e)[:200]}")
+    print("\n===== SUMMARY =====")
+    for r in done:
+        print(f"OK   {r['mode']:5} {r['length_sec'] / 60:5.1f} min  {r['title']}  -> {r.get('youtube_url') or r['release_et']}")
+    for f in failed:
+        print("FAIL", f)
+    if not done:
+        raise SystemExit("No video was made today.")
+
+
 def daily(upload):
+    if config.CONTENT == "marble":
+        return marble_daily(upload)
     ensure_pool()
     shorts_at, longs_at = release_slots(1)
     games = list(config.GAMES)
@@ -265,6 +289,15 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
+    elif cmd in ("MSHORT", "MLONG", "MARBLE"):
+        from . import marble_videos as mv
+        shorts_at, longs_at = release_slots(1)
+        if cmd == "MARBLE":
+            marble_daily(upload)
+        elif cmd == "MSHORT":
+            mv.make_short(config.WORK, shorts_at[0], upload)
+        else:
+            mv.make_long(config.WORK, longs_at[0], upload)
     elif cmd == "POOL":
         sources.refresh_pool([game] if a.game else None)
         print(sources.pool_stats())

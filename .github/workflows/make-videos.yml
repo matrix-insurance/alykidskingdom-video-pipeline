@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "DAILY (3 Shorts + 2 long), SHORT, LONG, POOL (find footage), STATS, CHANNEL"
+        description: "DAILY (3 Shorts + 2 long), MSHORT, MLONG (marble race), SHORT, LONG (gameplay), POOL, STATS, CHANNEL"
         required: false
         default: "DAILY"
       game:
@@ -68,6 +68,9 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
           UPLOADER: ${{ vars.UPLOADER || 'youtube' }}
+          CONTENT: ${{ vars.CONTENT || 'marble' }}
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
           ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ vars.ZERNIO_YOUTUBE_ACCOUNT_ID }}
@@ -96,6 +99,8 @@ jobs:
         with:
           name: videos
           path: |
+            work/*/*short*.mp4
+            work/*/*tournament*.mp4
             work/*/*.mp4
             work/*/thumbnail.jpg
           retention-days: 14
