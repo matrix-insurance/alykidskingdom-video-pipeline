@@ -11,7 +11,7 @@ MUSIC_DIR = ROOT / "assets" / "music"
 
 CHANNEL_NAME = "Aly Kids Kingdom"
 CHANNEL_HANDLE = "@alykidskingdom"
-CHANNEL_HINTS = ("aly", "kids", "kingdom")  # used to pick the right YouTube channel in Zernio
+CHANNEL_HINTS = ("kids kingdom", "kidskingdom", "kingdom")  # only Aly Kids Kingdom; never other "Aly" channels
 
 GAMES = {
     "minecraft": {
