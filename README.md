@@ -30,7 +30,7 @@ Har video ke public hone se pehle kam az kam ~12 ghante review ke liye hain.
 | Secret | Kya hai |
 |---|---|
 | `YOUTUBE_API_KEY` | Footage dhoondne ke liye API key |
-| `GEMINI_API_KEY` | aistudio.google.com > Get API key |
+| `GEMINI_API_KEY` ya `OPENAI_API_KEY` | Dono mein se ek kaafi hai. Gemini free hai; OpenAI per use thore paise leta hai (mini model, roz ~ kuch cents). |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | Upload ke liye OAuth client (neeche step 2) |
 | `YT_REFRESH_TOKEN` | Aly Kids Kingdom channel ka login token (neeche step 3) |
 | `YTDLP_COOKIES` | Sirf agar log mein "Sign in to confirm you're not a bot" aaye (alag/khaali Google account ki cookies) |

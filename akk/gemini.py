@@ -107,8 +107,12 @@ def _call(model, body, quick):
 
 
 def generate(prompt, search=False, json_mode=False, temperature=0.8, quick=False, images=()):
-    """images: list of (jpeg_bytes, label) shown to the model before the prompt text."""
+    """images: list of (jpeg_bytes, label) shown to the model before the prompt text.
+    Uses Gemini when GEMINI_API_KEY is set, otherwise OpenAI (OPENAI_API_KEY)."""
     import base64
+    import os
+    if not os.environ.get("GEMINI_API_KEY", "").strip() and os.environ.get("OPENAI_API_KEY", "").strip():
+        return _openai(prompt, json_mode, temperature, images), None
     parts = []
     for data, label in images:
         parts.append({"text": label})
@@ -133,6 +137,45 @@ def generate(prompt, search=False, json_mode=False, temperature=0.8, quick=False
                 break
         print("  [gemini] fallback:", (last or "")[:300])
     raise RuntimeError(f"All Gemini models failed. Last error: {last}")
+
+
+OPENAI_MODELS = ["gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini"]
+
+
+def _openai(prompt, json_mode, temperature, images):
+    """OpenAI fallback (paid per use, small cost with mini models). Model can be forced with OPENAI_MODEL."""
+    import base64
+    import os
+    key = os.environ["OPENAI_API_KEY"].strip()
+    content = []
+    for data, label in images:
+        content.append({"type": "text", "text": label})
+        content.append({"type": "image_url", "image_url": {
+            "url": "data:image/jpeg;base64," + base64.b64encode(data).decode(), "detail": "low"}})
+    content.append({"type": "text", "text": prompt})
+    forced = os.environ.get("OPENAI_MODEL", "").strip()
+    last = None
+    for model in ([forced] if forced else OPENAI_MODELS):
+        body = {"model": model, "messages": [{"role": "user", "content": content}]}
+        if not model.startswith("gpt-5"):
+            body["temperature"] = temperature
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        for attempt in range(4):
+            r = requests.post("https://api.openai.com/v1/chat/completions", json=body, timeout=300,
+                              headers={"Authorization": f"Bearer {key}"})
+            if r.status_code == 200:
+                return r.json()["choices"][0]["message"]["content"]
+            last = f"{model}: {r.status_code} {r.text[:300]}"
+            if r.status_code in (429, 500, 502, 503) and "insufficient_quota" not in r.text:
+                time.sleep(10 * (attempt + 1))
+                continue
+            break
+        if "insufficient_quota" in (last or ""):
+            raise RuntimeError("OpenAI account has no credit left (insufficient_quota). Add billing credit "
+                               "or add a free GEMINI_API_KEY secret.")
+        print("  [openai] fallback:", last)
+    raise RuntimeError(f"OpenAI failed. Last error: {last}")
 
 
 def parse_json(text):
