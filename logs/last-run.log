@@ -1,11 +1,71 @@
-Footage pool: {'minecraft': {'videos': 224, 'hours': 140.4, 'unused_hours': 140.4}, 'roblox': {'videos': 178, 'hours': 78.9, 'unused_hours': 78.9}}
+Footage pool: {'minecraft': {'videos': 224, 'hours': 140.4, 'unused_hours': 140.3}, 'roblox': {'videos': 178, 'hours': 78.9, 'unused_hours': 78.9}}
 
 === SHORT | Minecraft | need 4 moments ===
-  download works with player client: default
-  downloaded 8/8 clips
-  !! clip review failed, dropping this batch: OpenAI account has no credit left (insufficient_quota). Add billing credit or add a free GEMINI_API_KEY secret.
-  reviewed clips 1-8: kept 0
-  kept 0 clips, rejected 8 (not kid-safe / boring / wrong game)
+  download failed (iBclUolVLIY @95, client default): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client web_safari): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client tv_simply): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client tv): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client mweb): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client web_embedded): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client android_vr): ERROR: [youtube] iBclUolVLIY: Video unavailable. This content isn’t available.
+  download failed (iBclUolVLIY @95, client ios): ERROR: [youtube] iBclUolVLIY: This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client default): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client web_safari): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client tv_simply): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client tv): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client mweb): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client web_embedded): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client android_vr): ERROR: [youtube] Gbbri7wv8D8: Video unavailable. This content isn’t available.
+  download failed (Gbbri7wv8D8 @451, client ios): ERROR: [youtube] Gbbri7wv8D8: This content isn’t available.
+  download failed (McUOY6WHbtI @275, client default): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client web_safari): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client tv_simply): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client tv): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client mweb): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client web_embedded): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client android_vr): ERROR: [youtube] McUOY6WHbtI: Video unavailable. This content isn’t available.
+  download failed (McUOY6WHbtI @275, client ios): ERROR: [youtube] McUOY6WHbtI: This content isn’t available.
+  download failed (4lclljuk2ts @233, client default): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client web_safari): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client tv_simply): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client tv): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client mweb): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client web_embedded): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client android_vr): ERROR: [youtube] 4lclljuk2ts: Video unavailable. This content isn’t available.
+  download failed (4lclljuk2ts @233, client ios): ERROR: [youtube] 4lclljuk2ts: This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client default): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client web_safari): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client tv_simply): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client tv): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client mweb): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client web_embedded): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client android_vr): ERROR: [youtube] ogWvwmyFH_k: Video unavailable. This content isn’t available.
+  download failed (ogWvwmyFH_k @438, client ios): ERROR: [youtube] ogWvwmyFH_k: This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client default): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client web_safari): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client tv_simply): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client tv): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client mweb): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client web_embedded): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client android_vr): ERROR: [youtube] IL4MGnIMVg4: Video unavailable. This content isn’t available.
+  download failed (IL4MGnIMVg4 @333, client ios): ERROR: [youtube] IL4MGnIMVg4: This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client default): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client web_safari): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client tv_simply): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client tv): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client mweb): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client web_embedded): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client android_vr): ERROR: [youtube] GGQYJRZ6Z4c: Video unavailable. This content isn’t available.
+  download failed (GGQYJRZ6Z4c @620, client ios): ERROR: [youtube] GGQYJRZ6Z4c: This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client default): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client web_safari): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client tv_simply): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client tv): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client mweb): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client web_embedded): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client android_vr): ERROR: [youtube] cvUVkaGmWpM: Video unavailable. This content isn’t available.
+  download failed (cvUVkaGmWpM @168, client ios): ERROR: [youtube] cvUVkaGmWpM: This content isn’t available.
+  downloaded 0/8 clips
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -13,7 +73,7 @@ Traceback (most recent call last):
     main()
   File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 291, in main
     make_video(game, cmd.lower(), config.WORK, when, upload)
-  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 82, in make_video
-    raise RuntimeError("Fewer than 3 usable clips for the Short.")
-RuntimeError: Fewer than 3 usable clips for the Short.
-result: failure | Sat Dec  5 21:12:11 UTC 2026
+  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 69, in make_video
+    raise RuntimeError(f"Only {len(items)} clips downloaded; not enough for a {mode}.")
+RuntimeError: Only 0 clips downloaded; not enough for a short.
+result: failure | Sat Dec  5 21:28:34 UTC 2026
