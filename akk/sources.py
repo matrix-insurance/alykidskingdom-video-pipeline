@@ -308,7 +308,7 @@ def fetch(seg, out_dir):
                 _CLIENT["unavail"] = 0
             return None  # other player clients will not help for this video
 
-    if "Sign in to confirm" in err or "not a bot" in err:
+    if "Sign in to confirm" in err or "not a bot" in err or "cookies for the authentication" in err:
         print("  !! every player client was blocked; YouTube is blocking this runner")
         _CLIENT["blocked"] = True
     return None
