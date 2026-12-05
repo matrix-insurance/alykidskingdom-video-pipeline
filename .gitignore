@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.pyc
+footage/inbox/*.mp4
+footage/inbox/*.mov
+footage/inbox/*.mkv

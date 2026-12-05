@@ -1,0 +1,100 @@
+name: Aly Kids Kingdom
+
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "DAILY (3 Shorts + 2 long), SHORT, LONG, POOL (find footage), STATS"
+        required: false
+        default: "DAILY"
+      game:
+        description: "minecraft or roblox (blank = automatic)"
+        required: false
+        default: ""
+      upload:
+        description: "Schedule on YouTube through Zernio"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["triggers/run.txt"]   # edit the first line to start a run, e.g. "SHORT roblox"
+  schedule:
+    - cron: "0 14 * * *"          # every day 7:00 PM Pakistan; videos go public the next day (US Eastern slots)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alykidskingdom
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: denoland/setup-deno@v2   # yt-dlp needs a JavaScript runtime for YouTube
+        with:
+          deno-version: v2.x
+
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - run: pip install -U -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+          ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ vars.ZERNIO_YOUTUBE_ACCOUNT_ID }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
+          VOICE: ${{ vars.VOICE || 'en-US-AnaNeural' }}
+          SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '3' }}
+          LONGS_PER_DAY: ${{ vars.LONGS_PER_DAY || '2' }}
+          LONG_MINUTES: ${{ vars.LONG_MINUTES || '15' }}
+          GAME_AUDIO_VOLUME: ${{ vars.GAME_AUDIO_VOLUME || '0.0' }}
+          MADE_FOR_KIDS: ${{ vars.MADE_FOR_KIDS || 'true' }}
+          UPLOAD: ${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.upload }}
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          CMD="${{ inputs.cmd }}"; GAME="${{ inputs.game }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            LINE="$(head -n1 triggers/run.txt | sed 's/^#.*//')"; CMD="$(echo $LINE | awk '{print $1}')"; GAME="$(echo $LINE | awk '{print $2}')"
+            if [ -z "$CMD" ]; then echo "trigger file has no command"; exit 0; fi
+          fi
+          python -u -m akk.main --cmd "${CMD:-DAILY}" --game "$GAME" 2>&1 | tee logs/last-run.log
+
+      - name: Keep the videos for 14 days (download from this run)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: |
+            work/*/*.mp4
+            work/*/thumbnail.jpg
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save review files, footage ledger and log
+        if: always()
+        run: |
+          echo "result: ${{ job.status }} | $(date -u)" >> logs/last-run.log || true
+          git config user.name "akk-bot"
+          git config user.email "akk-bot@users.noreply.github.com"
+          git add output pool logs || true
+          git commit -m "Run $(date -u +%F): ${{ inputs.cmd || 'DAILY' }} [skip ci]" || echo "nothing to commit"
+          git pull --rebase -q && git push
