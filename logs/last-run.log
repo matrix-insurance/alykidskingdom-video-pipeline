@@ -1,10 +1,27 @@
-pygame 2.6.1 (SDL 2.28.4, Python 3.12.16)
-Hello from the pygame community. https://www.pygame.org/contribute.html
+Footage pool: {'minecraft': {'videos': 0, 'hours': 0.0, 'unused_hours': 0.0}, 'roblox': {'videos': 0, 'hours': 0.0, 'unused_hours': 0.0}}
+Pool low for ['minecraft', 'roblox'] - searching for more Creative Commons gameplay
+Pool: +402 new Creative Commons videos, 402 total
+Footage pool now: {'minecraft': {'videos': 224, 'hours': 140.4, 'unused_hours': 140.4}, 'roblox': {'videos': 178, 'hours': 78.9, 'unused_hours': 78.9}}
 
-=== MARBLE SHORT | seed 759663087 ===
-  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
-Uploading media to Zernio
-Zernio post: 6b1477e4f1e56f27a03fb7f1
-  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/marble-race-guess-the-winner-shorts-short.md
-  FINAL short: Marble Race: Guess the Winner! #shorts | 0.8 min
-result: success | Sat Dec  5 20:47:30 UTC 2026
+=== SHORT | Minecraft | need 4 moments ===
+  download failed (wM4rjuWCo20 @166, client default): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client web_safari): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client tv_simply): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client tv): ERROR: [youtube] wM4rjuWCo20: The page needs to be reloaded.
+  download failed (wM4rjuWCo20 @166, client mweb): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client web_embedded): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client android_vr): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  download failed (wM4rjuWCo20 @166, client ios): ERROR: [youtube] wM4rjuWCo20: Requested format is not available. Use --list-formats for a list of available formats
+  !! every player client was blocked; YouTube is blocking this runner
+  downloaded 0/8 clips
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 319, in <module>
+    main()
+  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 291, in main
+    make_video(game, cmd.lower(), config.WORK, when, upload)
+  File "/home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/akk/main.py", line 69, in make_video
+    raise RuntimeError(f"Only {len(items)} clips downloaded; not enough for a {mode}.")
+RuntimeError: Only 0 clips downloaded; not enough for a short.
+result: failure | Sat Dec  5 21:08:03 UTC 2026
