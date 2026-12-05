@@ -285,14 +285,14 @@ def fetch(seg, out_dir):
             "-o", str(out), *(_cookies())]
     # different YouTube player clients; the first that is not bot-blocked wins and is remembered
     clients = [None, "web_safari", "tv_simply", "tv", "mweb", "web_embedded", "android_vr", "ios"]
-    if _CLIENT.get("ok") in clients:
+    if "ok" in _CLIENT:
         clients.remove(_CLIENT["ok"])
         clients.insert(0, _CLIENT["ok"])
     for client in clients:
         extra = ["--extractor-args", f"youtube:player_client={client}"] if client else []
         r = subprocess.run(base + extra + [seg["url"]], capture_output=True, text=True, timeout=600)
         if r.returncode == 0 and out.exists() and out.stat().st_size > 50_000:
-            if _CLIENT.get("ok") != client:
+            if _CLIENT.get("ok", "-") != client:
                 print(f"  download works with player client: {client or 'default'}")
             _CLIENT["ok"] = client
             return out
