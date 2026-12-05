@@ -281,6 +281,7 @@ def fetch(seg, out_dir):
     base = ["yt-dlp", "--quiet", "--no-warnings", "--no-playlist", "--retries", "3",
             "-f", "bv*[height<=720]+ba/b[height<=720]/bv*[height<=1080]+ba/bv*+ba/b",
             "--merge-output-format", "mp4", "--remote-components", "ejs:github",
+            "--sleep-requests", "1.5", "--sleep-interval", "4", "--max-sleep-interval", "9",
             "--download-sections", f"*{max(0, seg['start'] - pad)}-{seg['end'] + pad}",
             "-o", str(out), *(_cookies())]
     # different YouTube player clients; the first that is not bot-blocked wins and is remembered
@@ -295,9 +296,18 @@ def fetch(seg, out_dir):
             if _CLIENT.get("ok", "-") != client:
                 print(f"  download works with player client: {client or 'default'}")
             _CLIENT["ok"] = client
+            _CLIENT["unavail"] = 0
             return out
         err = (r.stderr or r.stdout)[-300:].strip()
         print(f"  download failed ({seg['id']} @{int(seg['start'])}, client {client or 'default'}): {err[:160]}")
+        if "isn’t available" in err or "isn't available" in err or "Video unavailable" in err:
+            _CLIENT["unavail"] = _CLIENT.get("unavail", 0) + 1
+            if _CLIENT["unavail"] >= 3:  # many videos "unavailable" in a row = YouTube rate limit on this login
+                print("  !! YouTube is rate-limiting this login; waiting 90 s")
+                time.sleep(90)
+                _CLIENT["unavail"] = 0
+            return None  # other player clients will not help for this video
+
     if "Sign in to confirm" in err or "not a bot" in err:
         print("  !! every player client was blocked; YouTube is blocking this runner")
         _CLIENT["blocked"] = True
