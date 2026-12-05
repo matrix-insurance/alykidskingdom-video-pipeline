@@ -279,8 +279,8 @@ def fetch(seg, out_dir):
     if _CLIENT.get("blocked"):
         return None
     base = ["yt-dlp", "--quiet", "--no-warnings", "--no-playlist", "--retries", "3",
-            "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b",
-            "--merge-output-format", "mp4",
+            "-f", "bv*[height<=720]+ba/b[height<=720]/bv*[height<=1080]+ba/bv*+ba/b",
+            "--merge-output-format", "mp4", "--remote-components", "ejs:github",
             "--download-sections", f"*{max(0, seg['start'] - pad)}-{seg['end'] + pad}",
             "-o", str(out), *(_cookies())]
     # different YouTube player clients; the first that is not bot-blocked wins and is remembered
@@ -298,6 +298,7 @@ def fetch(seg, out_dir):
             return out
         err = (r.stderr or r.stdout)[-300:].strip()
         print(f"  download failed ({seg['id']} @{int(seg['start'])}, client {client or 'default'}): {err[:160]}")
-    print("  !! every player client was blocked; YouTube is blocking this runner")
-    _CLIENT["blocked"] = True
+    if "Sign in to confirm" in err or "not a bot" in err:
+        print("  !! every player client was blocked; YouTube is blocking this runner")
+        _CLIENT["blocked"] = True
     return None
