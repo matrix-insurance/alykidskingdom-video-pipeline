@@ -132,9 +132,19 @@ def _standings_card(standings, path):
     pygame.image.save(s, str(path))
 
 
+FORMAT_TAGS = {
+    "story": ["bedtime story", "bedtime stories for kids", "kids story", "story time", "read aloud", "picture book",
+              "crayon drawing", "animated story", "stories for toddlers", "Aly Kids Kingdom"],
+    "asmr": ["satisfying video", "oddly satisfying", "asmr", "asmr for kids", "relaxing video", "satisfying animation",
+             "kids", "calm video", "Aly Kids Kingdom"],
+}
+
+
 def _finish(kind, title, desc, video, thumb, length, release, upload, info):
     from .main import write_review
-    result = {"mode": kind, "game": "marble", "title": title, "length_sec": round(length, 1),
+    fmt = info.get("format", "marble")
+    tags = TAGS if fmt == "marble" else FORMAT_TAGS["story" if fmt == "story" else "asmr"]
+    result = {"mode": kind, "game": fmt, "title": title, "length_sec": round(length, 1),
               "release_et": release.isoformat() if release else None, "file": video.name, "clips": [], **info}
     if upload:
         when = release.strftime("%Y-%m-%dT%H:%M") if release else None
@@ -142,9 +152,9 @@ def _finish(kind, title, desc, video, thumb, length, release, upload, info):
             from . import upload as up
         else:
             from . import youtube as up
-        vid, url = up.upload(str(video), str(thumb), title, desc, TAGS, scheduled_for=when)
+        vid, url = up.upload(str(video), str(thumb), title, desc, tags, scheduled_for=when)
         result.update(upload_id=vid, youtube_url=url)
-    pkg = {"thumb_text": "", "tags": TAGS}
+    pkg = {"thumb_text": "", "tags": tags}
     write_review(result, pkg, desc, video.parent)
     print(f"  FINAL {kind}: {title} | {length / 60:.1f} min")
     return result

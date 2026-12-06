@@ -164,7 +164,7 @@ def write_review(result, pkg, description, work):
         r = datetime.fromisoformat(rel)
         rel_txt = f"{r.strftime('%a %d %b, %I:%M %p')} US Eastern = {r.astimezone(PKT).strftime('%a %I:%M %p')} Pakistan"
     lines = [f"# {result['title']}", "",
-             f"- Type: {result['mode']} | Game: {(config.GAMES.get(result['game']) or {'label': 'Marble Race'})['label']} | Length: "
+             f"- Type: {result['mode']} | Game: {(config.GAMES.get(result['game']) or {'label': str(result['game']).title()})['label']} | Length: "
              f"{result['length_sec'] / 60:.1f} min",
              f"- Goes public: {rel_txt}",
              f"- YouTube: {result.get('youtube_url') or 'not uploaded'}",
