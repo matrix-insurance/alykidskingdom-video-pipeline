@@ -205,7 +205,7 @@ def marble_daily(upload):
     fmts = mv.ALL_FORMATS[:]
     random.Random(day).shuffle(fmts)
     fmts = [f for f in fmts if f != "marble"][:config.SHORTS_PER_DAY] if day % 3 else fmts[:config.SHORTS_PER_DAY]
-    if os.environ.get("STORY_SHORTS", "1") != "0":  # one crayon bedtime story Short every day
+    if os.environ.get("STORY_SHORTS", "0") == "1":  # crayon story Shorts: off unless STORY_SHORTS=1
         fmts = ["story"] + fmts[:max(0, config.SHORTS_PER_DAY - 1)]
     plan = [("long", None, longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
            [("short", fmts[i % len(fmts)], shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
