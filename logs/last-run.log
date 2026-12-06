@@ -1,7 +1,7 @@
 pygame 2.6.1 (SDL 2.28.4, Python 3.12.16)
 Hello from the pygame community. https://www.pygame.org/contribute.html
 
-=== CUT SHORT | seed 153836024 ===
-  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/slice-by-slice-satisfying-cutting-asmr-shorts-short.md
-  FINAL short: Slice by Slice: Satisfying Cutting ASMR #shorts | 0.7 min
-result: success | Sun Dec  6 00:06:39 UTC 2026
+=== STORYBOOK SHORT | seed 292241249 ===
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (2018 chars)
+result: cancelled | Sun Dec  6 01:12:02 UTC 2026
