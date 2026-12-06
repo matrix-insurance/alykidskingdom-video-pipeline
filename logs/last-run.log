@@ -1,7 +1,61 @@
 pygame 2.6.1 (SDL 2.28.4, Python 3.12.16)
 Hello from the pygame community. https://www.pygame.org/contribute.html
 
-=== OBBY SHORT | seed 331032125 ===
-  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/hardest-obby-ever-let-s-try-shorts-short.md
-  FINAL short: Hardest Obby Ever? Let's Try! #shorts | 0.6 min
-result: success | Sun Dec  6 02:36:52 UTC 2026
+=== OBBY SHORT | seed 303840026 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b152181d57298d585aa9034
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/can-pixie-beat-this-lava-obby-shorts-short.md
+  FINAL short: Can Pixie Beat This Lava Obby? #shorts | 0.6 min
+
+=== WASH SHORT | seed 839742105 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b15226a3c69ea72c9aa46ff
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/oddly-satisfying-cleaning-asmr-shorts-short.md
+  FINAL short: Oddly Satisfying Cleaning ASMR #shorts | 0.9 min
+
+=== SORT SHORT | seed 768606414 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b1522ffd7ba6fb4f7053d5a
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/satisfying-ball-sort-puzzle-asmr-shorts-short.md
+  FINAL short: Satisfying Ball Sort Puzzle ASMR #shorts | 0.3 min
+
+=== CUT SHORT | seed 365070885 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b1523cf2aa0e86e2b7ed628
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/slice-by-slice-satisfying-cutting-asmr-shorts-short.md
+  FINAL short: Slice by Slice: Satisfying Cutting ASMR #shorts | 0.9 min
+
+=== RING SHORT | seed 388761341 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b1524705895ba3aa4c8aece
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/will-it-escape-satisfying-ring-escape-shorts-short.md
+  FINAL short: Will It Escape? Satisfying Ring Escape #shorts | 0.3 min
+
+=== GROW SHORT | seed 585076357 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b152530b705e9f7e3e5ba55
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/the-ball-grows-every-bounce-satisfying-asmr-shorts-short.md
+  FINAL short: The Ball Grows Every Bounce! Satisfying ASMR #shorts | 0.7 min
+
+=== BATTLE SHORT | seed 137987215 ===
+  zernio account: youtube | Aly's Kids Kingdom  | id=6b1474a018e72ccb8911047b
+Uploading media to Zernio
+Zernio post: 6b1526265d025fc605c81e20
+  review file: /home/runner/work/alykidskingdom-video-pipeline/alykidskingdom-video-pipeline/output/2026-12-06/color-battle-pick-your-team-shorts-short.md
+  FINAL short: Color Battle: Pick Your Team! #shorts | 1.0 min
+
+===== BATCH SUMMARY =====
+OK   obby -> Can Pixie Beat This Lava Obby? #shorts (2026-12-06T11:00 ET) 
+OK   wash -> Oddly Satisfying Cleaning ASMR #shorts (2026-12-06T15:00 ET) 
+OK   sort -> Satisfying Ball Sort Puzzle ASMR #shorts (2026-12-06T21:00 ET) 
+OK   cut -> Slice by Slice: Satisfying Cutting ASMR #shorts (2026-12-07T11:00 ET) 
+OK   ring -> Will It Escape? Satisfying Ring Escape #shorts (2026-12-07T15:00 ET) 
+OK   grow -> The Ball Grows Every Bounce! Satisfying ASMR #shorts (2026-12-07T21:00 ET) 
+OK   battle -> Color Battle: Pick Your Team! #shorts (2026-12-08T11:00 ET) 
+result: success | Sun Dec  6 09:11:03 UTC 2026
