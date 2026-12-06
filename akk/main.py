@@ -293,7 +293,8 @@ def main():
     a = ap.parse_args()
     cmd = (a.cmd or "DAILY").strip().upper()
     upload = (os.environ.get("UPLOAD", "true").lower() == "true" and os.environ.get("UPLOADER", "youtube") != "none")
-    game = a.game.strip().lower() or random.choice(list(config.GAMES))
+    game = a.game.strip().lower() if cmd != "BATCH" else a.game
+    game = game or random.choice(list(config.GAMES))
     if cmd == "DAILY":
         daily(upload)
     elif cmd in ("SHORT", "LONG"):
@@ -301,6 +302,24 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
+    elif cmd == "BATCH":  # --game "obby@2026-12-06T11:00;wash@2026-12-06T15:00" (US Eastern release times)
+        from . import marble_videos as mv
+        ok, bad = [], []
+        for item in [x for x in a.game.split(";") if "@" in x]:
+            fmt, when = item.strip().split("@")
+            rel = datetime.strptime(when, "%Y-%m-%dT%H:%M").replace(tzinfo=ET)
+            try:
+                r = mv.make_obby(config.WORK, rel, upload, vertical=False) if fmt == "obbylong" else \
+                    mv.make_format_short(fmt, config.WORK, rel, upload)
+                ok.append(f"{fmt} -> {r['title']} ({when} ET) {r.get('youtube_url') or ''}")
+            except Exception as e:
+                traceback.print_exc()
+                bad.append(f"{fmt}: {str(e)[:200]}")
+        print("\n===== BATCH SUMMARY =====")
+        for x in ok:
+            print("OK  ", x)
+        for x in bad:
+            print("FAIL", x)
     elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "STORY", "OBBY", "OBBYLONG", "MIXLONG"):
         from . import marble_videos as mv
         shorts_at, longs_at = release_slots(1)
