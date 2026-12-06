@@ -205,6 +205,8 @@ def marble_daily(upload):
     fmts = mv.ALL_FORMATS[:]
     random.Random(day).shuffle(fmts)
     fmts = [f for f in fmts if f != "marble"][:config.SHORTS_PER_DAY] if day % 3 else fmts[:config.SHORTS_PER_DAY]
+    if os.environ.get("STORY_SHORTS", "1") != "0":  # one crayon bedtime story Short every day
+        fmts = ["story"] + fmts[:max(0, config.SHORTS_PER_DAY - 1)]
     plan = [("long", None, longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
            [("short", fmts[i % len(fmts)], shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
     done, failed = [], []
@@ -294,7 +296,7 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
-    elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "MIXLONG"):
+    elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "STORY", "MIXLONG"):
         from . import marble_videos as mv
         shorts_at, longs_at = release_slots(1)
         if cmd == "MIXLONG":

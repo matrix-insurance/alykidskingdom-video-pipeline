@@ -177,7 +177,28 @@ FORMAT_META.update({
 ALL_FORMATS = ["ring", "grow", "battle", "wash", "cut", "sort", "marble"]
 
 
+def make_story_short(work_root, release=None, upload=False, seed=None):
+    """Crayon Picture Book bedtime story (Lemo-Opuscar crayon style), narrated."""
+    from . import storybook
+    seed = seed if seed is not None else random.randrange(10**9)
+    stamp = datetime.now(PKT).strftime("%Y-%m-%d-%H%M%S")
+    work = work_root / f"{stamp}-story-short"
+    print(f"\n=== STORYBOOK SHORT | seed {seed} ===")
+    res = storybook.make(work, seed, vertical=True, pages=5)
+    out = work / "storybook.mp4"
+    thumb = work / "thumbnail.jpg"
+    thumbs.thumbnail(res["thumb"], "STORY TIME!", "story", thumb, size=(config.SW, config.SH))
+    story = res["story"]
+    title = f"{res['title']} | Bedtime Story for Kids #shorts"
+    text = "\n".join(l["text"] for p in story["pages"] for l in p["lines"])
+    desc = (f"{res['title']}: a gentle picture-book story drawn live in crayon, read aloud for little ones.\n\n{text}"
+            "\n\nStory, drawings and music by Aly Kids Kingdom.\n\n#bedtimestory #kidsstory #storytime #shorts")
+    return _finish("short", title, desc, out, thumb, res["length"], release, upload, {"format": "story", "seed": seed})
+
+
 def make_format_short(fmt, work_root, release=None, upload=False, seed=None):
+    if fmt == "story":
+        return make_story_short(work_root, release, upload, seed)
     if fmt == "marble":
         return make_short(work_root, release, upload, seed)
     from . import asmr

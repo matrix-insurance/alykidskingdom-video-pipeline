@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "DAILY, RING, GROW, BATTLE, WASH, CUT, SORT, MSHORT, MIXLONG, SHORT/LONG (gameplay), POOL, CHANNEL"
+        description: "DAILY, STORY, RING, GROW, BATTLE, WASH, CUT, SORT, MSHORT, MIXLONG, SHORT/LONG (gameplay), POOL, CHANNEL"
         required: false
         default: "DAILY"
       game:
@@ -49,6 +49,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lemo-Opuscar film library (crayon storybook renderer)
+        run: |
+          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar "$HOME/lemo-opuscar"
+          cd "$HOME/lemo-opuscar"
+          npm install --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+
       - run: pip install -U -r requirements.txt bgutil-ytdlp-pot-provider
 
       - name: YouTube PO-token helper (lets yt-dlp pass the bot check)
@@ -70,6 +81,7 @@ jobs:
           UPLOADER: ${{ vars.UPLOADER || 'youtube' }}
           CONTENT: ${{ vars.CONTENT || 'marble' }}
           SDL_VIDEODRIVER: dummy
+          LEMO_WORKERS: "4"
           SDL_AUDIODRIVER: dummy
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
