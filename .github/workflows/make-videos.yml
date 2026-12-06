@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "DAILY, STORY, RING, GROW, BATTLE, WASH, CUT, SORT, MSHORT, MIXLONG, SHORT/LONG (gameplay), POOL, CHANNEL"
+        description: "DAILY, OBBY, OBBYLONG, STORY, RING, GROW, BATTLE, WASH, CUT, SORT, MSHORT, MIXLONG, SHORT/LONG (gameplay), POOL, CHANNEL"
         required: false
         default: "DAILY"
       game:
@@ -121,6 +121,12 @@ jobs:
       - name: Save review files, footage ledger and log
         if: always()
         run: |
+          # manual test runs: keep a copy of the Short in samples/ so it can be watched without Artifacts
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.cmd }}" != "DAILY" ]; then
+            mkdir -p samples
+            for f in work/*/*short*.mp4; do [ -f "$f" ] && [ $(stat -c%s "$f") -lt 60000000 ] && cp "$f" samples/; done
+            git add samples || true
+          fi
           echo "result: ${{ job.status }} | $(date -u)" >> logs/last-run.log || true
           git config user.name "akk-bot"
           git config user.email "akk-bot@users.noreply.github.com"

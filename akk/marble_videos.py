@@ -133,6 +133,8 @@ def _standings_card(standings, path):
 
 
 FORMAT_TAGS = {
+    "obby": ["obby", "obby game", "parkour", "lava obby", "kids gaming", "gameplay", "obby challenge",
+             "parkour game", "games for kids", "Aly Kids Kingdom"],
     "story": ["bedtime story", "bedtime stories for kids", "kids story", "story time", "read aloud", "picture book",
               "crayon drawing", "animated story", "stories for toddlers", "Aly Kids Kingdom"],
     "asmr": ["satisfying video", "oddly satisfying", "asmr", "asmr for kids", "relaxing video", "satisfying animation",
@@ -143,7 +145,7 @@ FORMAT_TAGS = {
 def _finish(kind, title, desc, video, thumb, length, release, upload, info):
     from .main import write_review
     fmt = info.get("format", "marble")
-    tags = TAGS if fmt == "marble" else FORMAT_TAGS["story" if fmt == "story" else "asmr"]
+    tags = TAGS if fmt == "marble" else FORMAT_TAGS.get(fmt, FORMAT_TAGS["asmr"])
     result = {"mode": kind, "game": fmt, "title": title, "length_sec": round(length, 1),
               "release_et": release.isoformat() if release else None, "file": video.name, "clips": [], **info}
     if upload:
@@ -206,7 +208,37 @@ def make_story_short(work_root, release=None, upload=False, seed=None):
     return _finish("short", title, desc, out, thumb, res["length"], release, upload, {"format": "story", "seed": seed})
 
 
+OBBY_TITLES = ["Can {n} Beat This Lava Obby?", "Lava Obby Challenge! Can We Win?", "Hardest Obby Ever? Let's Try!",
+               "Don't Fall in the Lava! Obby Run", "Obby Parkour Challenge with {n}!"]
+OBBY_LONG = ["{s} Stage Obby Challenge! Lava, Candy, Ice and Space Worlds", "Can {n} Beat {s} Obby Stages? Full Run",
+             "Giant Obby Adventure: {s} Stages of Parkour Fun!"]
+
+
+def make_obby(work_root, release=None, upload=False, seed=None, vertical=True):
+    from . import obby
+    seed = seed if seed is not None else random.randrange(10**9)
+    rng = random.Random(seed)
+    stamp = datetime.now(PKT).strftime("%Y-%m-%d-%H%M%S")
+    kind = "short" if vertical else "long"
+    work = work_root / f"{stamp}-obby-{kind}"
+    print(f"\n=== OBBY {kind.upper()} | seed {seed} ===")
+    out = work / f"obby-{kind}.mp4"
+    res = obby.make(out, work, seed, vertical, minutes=None if vertical else config.LONG_MINUTES)
+    thumb = work / "thumbnail.jpg"
+    thumbs.thumbnail(res["thumb"], rng.choice(["DON'T FALL!", "CAN WE WIN?", "LAVA OBBY!"]), "obby", thumb,
+                     size=(config.SW, config.SH) if vertical else (1280, 720))
+    n = res["name"].title()
+    title = (rng.choice(OBBY_TITLES).format(n=n) + " #shorts") if vertical else rng.choice(OBBY_LONG).format(n=n, s=res["stages"])
+    desc = (f"{n} runs, jumps and bounces through a floating block obby over hot lava! Trampolines, moving platforms, "
+            f"swinging hammers and checkpoints. {res['stages']} stages and {res['deaths']} oopsies. Which part was your "
+            "favorite?\n\nEvery level, character, sound and song is made by Aly Kids Kingdom.\n\n"
+            "#obby #parkour #kidsgaming #gameplay" + (" #shorts" if vertical else ""))
+    return _finish(kind, title, desc, out, thumb, res["length"], release, upload, {"format": "obby", "seed": seed})
+
+
 def make_format_short(fmt, work_root, release=None, upload=False, seed=None):
+    if fmt == "obby":
+        return make_obby(work_root, release, upload, seed, True)
     if fmt == "story":
         return make_story_short(work_root, release, upload, seed)
     if fmt == "marble":

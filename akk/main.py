@@ -207,13 +207,18 @@ def marble_daily(upload):
     fmts = [f for f in fmts if f != "marble"][:config.SHORTS_PER_DAY] if day % 3 else fmts[:config.SHORTS_PER_DAY]
     if os.environ.get("STORY_SHORTS", "0") == "1":  # crayon story Shorts: off unless STORY_SHORTS=1
         fmts = ["story"] + fmts[:max(0, config.SHORTS_PER_DAY - 1)]
+    fmts = ["obby"] + fmts[:max(0, config.SHORTS_PER_DAY - 1)]   # gameplay + commentary first, every day
     plan = [("long", None, longs_at[i % len(longs_at)]) for i in range(config.LONGS_PER_DAY)] + \
            [("short", fmts[i % len(fmts)], shorts_at[i % len(shorts_at)]) for i in range(config.SHORTS_PER_DAY)]
     done, failed = [], []
     for kind, fmt, when in plan:
         try:
-            done.append(mv.make_mix_long(config.WORK, when, upload) if kind == "long"
-                        else mv.make_format_short(fmt, config.WORK, when, upload))
+            if kind == "long":
+                first_long = not any(r["mode"] == "long" for r in done)
+                done.append(mv.make_obby(config.WORK, when, upload, vertical=False) if first_long
+                            else mv.make_mix_long(config.WORK, when, upload))
+            else:
+                done.append(mv.make_format_short(fmt, config.WORK, when, upload))
         except Exception as e:
             traceback.print_exc()
             failed.append(f"{kind}: {str(e)[:200]}")
@@ -296,10 +301,12 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
-    elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "STORY", "MIXLONG"):
+    elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "STORY", "OBBY", "OBBYLONG", "MIXLONG"):
         from . import marble_videos as mv
         shorts_at, longs_at = release_slots(1)
-        if cmd == "MIXLONG":
+        if cmd == "OBBYLONG":
+            mv.make_obby(config.WORK, longs_at[0], upload, vertical=False)
+        elif cmd == "MIXLONG":
             mv.make_mix_long(config.WORK, longs_at[0], upload)
         else:
             mv.make_format_short(cmd.lower(), config.WORK, shorts_at[0], upload)
