@@ -414,3 +414,11 @@ def color_battle(out, work, seed, vertical=True, max_seconds=58):
 
 
 FORMATS = {"ring": ring_escape, "grow": growing_ball, "battle": color_battle}
+
+
+def _more():
+    from . import asmr2
+    FORMATS.update(asmr2.FORMATS)
+
+
+_more()

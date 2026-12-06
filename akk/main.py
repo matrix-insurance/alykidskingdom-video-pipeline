@@ -294,7 +294,7 @@ def main():
         shorts_at, longs_at = release_slots(1)
         when = (shorts_at if cmd == "SHORT" else longs_at)[0]
         make_video(game, cmd.lower(), config.WORK, when, upload)
-    elif cmd in ("RING", "GROW", "BATTLE", "MIXLONG"):
+    elif cmd in ("RING", "GROW", "BATTLE", "WASH", "CUT", "SORT", "MIXLONG"):
         from . import marble_videos as mv
         shorts_at, longs_at = release_slots(1)
         if cmd == "MIXLONG":

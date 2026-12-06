@@ -163,7 +163,18 @@ FORMAT_META = {
                           "Satisfying Color Battle, Who Wins?"], "thumb": ["WHO WINS?", "PICK A COLOR!"],
                "desc": "Colors battle to paint the board. Pick a team and cheer! Soft ASMR ticks on every hit."},
 }
-ALL_FORMATS = ["ring", "grow", "battle", "marble"]
+FORMAT_META.update({
+    "wash": {"titles": ["Satisfying Power Wash ASMR, So Dirty to So Clean!", "Watch It Get Clean! Power Wash ASMR",
+                        "Oddly Satisfying Cleaning ASMR"], "thumb": ["SO DIRTY!", "SO CLEAN!"],
+             "desc": "A water jet cleans a very dirty picture row by row. Relaxing water ASMR sounds."},
+    "cut": {"titles": ["Satisfying Soap Cutting ASMR", "Crunchy Soap Cutting, So Relaxing!",
+                       "Slice by Slice: Satisfying Cutting ASMR"], "thumb": ["CRUNCHY!", "SLICE!"],
+            "desc": "Thin slices cut from a colorful soap block. Crunchy, relaxing cutting ASMR."},
+    "sort": {"titles": ["Satisfying Ball Sort Puzzle ASMR", "Sort All the Colors! Ball Sort",
+                        "Ball Sort Puzzle Solved, So Satisfying"], "thumb": ["SORT IT!", "SO SATISFYING"],
+             "desc": "Colorful balls hop from tube to tube until every tube has one color. Soft pop sounds."},
+})
+ALL_FORMATS = ["ring", "grow", "battle", "wash", "cut", "sort", "marble"]
 
 
 def make_format_short(fmt, work_root, release=None, upload=False, seed=None):
@@ -229,8 +240,8 @@ def make_mix_long(work_root, release=None, upload=False, seed=None):
     thumb = work / "thumbnail.jpg"
     thumbs.thumbnail(thumb_src, rng.choice(["SO SATISFYING!", "RELAX AND WATCH", "WHO WINS?"]), "asmr", thumb)
     title = rng.choice(["Most Satisfying ASMR Videos for Kids | {m} Minutes", "Relaxing Satisfying Animations | ASMR {m} Min",
-                        "Satisfying Bounce, Escape and Color Battle | {m} Minutes ASMR"]).format(m=int(length // 60))
-    desc = ("Relax and watch! Balls escaping spinning rings, a ball that grows every bounce, color battles and marble "
-            "races, all with calm ASMR sounds.\n\nMade by Aly Kids Kingdom, every animation and sound is our own."
+                        "Satisfying Cleaning, Cutting and Sorting ASMR | {m} Minutes"]).format(m=int(length // 60))
+    desc = ("Relax and watch! Power washing, soap cutting, ball sort, balls escaping spinning rings, a ball that grows "
+            "every bounce, color battles and marble races, all with calm ASMR sounds.\n\nMade by Aly Kids Kingdom, every animation and sound is our own."
             "\n\n#satisfying #asmr #kids #relaxing #marblerace")
     return _finish("long", title, desc, out, thumb, length, release, upload, {"parts": len(parts), "seed": seed})

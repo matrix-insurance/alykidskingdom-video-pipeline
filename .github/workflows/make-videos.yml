@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "DAILY (3 Shorts + 2 long), MSHORT, MLONG (marble race), SHORT, LONG (gameplay), POOL, STATS, CHANNEL"
+        description: "DAILY, RING, GROW, BATTLE, WASH, CUT, SORT, MSHORT, MIXLONG, SHORT/LONG (gameplay), POOL, CHANNEL"
         required: false
         default: "DAILY"
       game:
