@@ -268,18 +268,23 @@ def make(work, seed, vertical=True, pages=None, story=None):
     story = layout(story, rng, vertical)
     voiced = _voice_lines(story, work)
     story, ev = timeline(story, voiced, rng)
-    size = (config.SW, config.SH) if vertical else (config.W, config.H)
+    # crayon lines step at 12 fps anyway (style rule), and software WebGL on CI is slow:
+    # render 12 fps at 2/3 size, then upscale to full HD and double the frame rate in ffmpeg
+    full = (config.SW, config.SH) if vertical else (config.W, config.H)
+    k = float(os.environ.get("STORY_SCALE", "0.6667"))
+    size = (int(full[0] * k) // 2 * 2, int(full[1] * k) // 2 * 2)
     project = work / "page"
     if project.exists():
         subprocess.run(["rm", "-rf", str(project)])
     subprocess.run(["cp", "-r", str(PAGE_DIR), str(project)], check=True)
     vid = work / "story_v.mp4"
-    render(project, story, vid, size)
+    render(project, story, vid, size, fps=int(os.environ.get("STORY_FPS", "12")))
     wav = work / "story.wav"
     mix(story, ev, wav, seed)
     out = work / "storybook.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(vid), "-i", str(wav), "-c:v", "libx264", "-preset",
-                    "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(vid), "-i", str(wav),
+                    "-vf", f"scale={full[0]}:{full[1]}:flags=lanczos,fps=24", "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac",
                     "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart",
                     str(out)], check=True)
     thumb_t = story["pages"][0]["t1"] - 0.5
