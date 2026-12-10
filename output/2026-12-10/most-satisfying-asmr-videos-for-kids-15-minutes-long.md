@@ -1,6 +1,6 @@
 # Most Satisfying ASMR Videos for Kids | 15 Minutes
 
-- Type: long | Game: Marble | Length: 15.7 min
+- Type: long | Game: Marble | Length: 15.2 min
 - Goes public: Thu 10 Dec, 04:00 PM US Eastern = Fri 02:00 AM Pakistan
 - YouTube: not uploaded
 - Video download: GitHub > Actions > this run > Artifacts > videos (file `satisfying-asmr-compilation.mp4`)
