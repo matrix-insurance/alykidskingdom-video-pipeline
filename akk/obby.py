@@ -646,7 +646,7 @@ def make(out, work, seed, vertical=True, stages=None, minutes=None):
     rng = random.Random(seed)
     work.mkdir(parents=True, exist_ok=True)
     if stages is None:
-        stages = 7 if vertical else 60
+        stages = 7 if vertical else 190
     name = rng.choice(NAMES)
     shirt = rng.choice(SHIRTS)
     level = Level(rng, stages, theme_every=None if vertical else 10)

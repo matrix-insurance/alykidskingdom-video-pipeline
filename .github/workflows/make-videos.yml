@@ -105,8 +105,9 @@ jobs:
           fi
           python -u -m akk.main --cmd "${CMD:-DAILY}" --game "$GAME" 2>&1 | tee logs/last-run.log
 
-      - name: Keep the videos for 14 days (download from this run)
+      - name: Keep the videos for 2 days (download from this run)
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: videos
@@ -115,7 +116,7 @@ jobs:
             work/*/*tournament*.mp4
             work/*/*.mp4
             work/*/thumbnail.jpg
-          retention-days: 14
+          retention-days: 2
           if-no-files-found: ignore
 
       - name: Save review files, footage ledger and log

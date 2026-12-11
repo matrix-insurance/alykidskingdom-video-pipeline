@@ -32,7 +32,20 @@ def slug(text):
 
 
 def release_slots(day_offset=1):
+    """Next free release day (US Eastern). A day already used by an earlier run is skipped, so a late or repeated
+    run never puts two videos on the same slot."""
+    import json
+    ledger = config.POOL / "release_days.json"
+    try:
+        used = set(json.loads(ledger.read_text()))
+    except Exception:
+        used = set()
     day = (datetime.now(ET) + timedelta(days=day_offset)).date()
+    while day.isoformat() in used:
+        day += timedelta(days=1)
+    if os.environ.get("UPLOAD", "true").lower() == "true":
+        used.add(day.isoformat())
+        ledger.write_text(json.dumps(sorted(used)[-60:]))
     mk = lambda h: datetime(day.year, day.month, day.day, h, 0, tzinfo=ET)
     return [mk(h) for h in config.SHORT_SLOTS_ET], [mk(h) for h in config.LONG_SLOTS_ET]
 
