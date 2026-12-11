@@ -16,10 +16,10 @@ SHORT_TITLES = ["Which Marble Wins? Pick Your Color!", "Marble Race: Guess the W
                 "Relaxing Marble Race with ASMR Sounds", "Pick a Marble and Watch!"]
 SHORT_THUMBS = ["WHO WINS?", "PICK ONE!", "GUESS THE WINNER", "WHICH COLOR?"]
 LONG_TITLES = ["Marble Race Tournament: {n} Races, Who Is the Champion?", "Satisfying Marble Race ASMR | {n} Races",
-               "Epic Marble Race Championship for Kids | {n} Races", "Relaxing Marble Races with ASMR Sounds ({n} Races)",
+               "Epic Marble Race Championship | {n} Races", "Relaxing Marble Races with ASMR Sounds ({n} Races)",
                "Marble Race League: Pick Your Champion! | {n} Races"]
-TAGS = ["marble race", "marble run", "marble race asmr", "satisfying video", "asmr", "kids", "marble racing",
-        "which marble wins", "guess the winner", "relaxing video", "algodoo style", "Aly Kids Kingdom"]
+TAGS = ["marble race", "marble run", "marble race asmr", "satisfying video", "asmr", "marble racing",
+        "which marble wins", "guess the winner", "relaxing video", "algodoo style", "marble run asmr"]
 POINTS = [10, 8, 6, 5, 4, 3, 2, 1]
 
 
@@ -29,9 +29,9 @@ def _desc(kind, extra=""):
     if kind == "long":
         base = ("A full marble race tournament! Pick one color and follow it through every race. Points after each "
                 "race decide the champion at the end. Relaxing ASMR marble sounds all the way.")
-    return (f"{base}\n\n{extra}\nTell a grown-up which color you picked!\n\n"
+    return (f"{base}\n\n{extra}\nWhich color did you pick? Tell us in the comments!\n\n"
             "Every race and sound is made by Aly Kids Kingdom.\n\n"
-            "#marblerace #satisfying #asmr #kids #marblerun").strip()
+            "#marblerace #satisfying #asmr #marblerun #oddlysatisfying").strip()
 
 
 def make_short(work_root, release=None, upload=False, seed=None):
@@ -133,12 +133,12 @@ def _standings_card(standings, path):
 
 
 FORMAT_TAGS = {
-    "obby": ["obby", "obby game", "parkour", "lava obby", "kids gaming", "gameplay", "obby challenge",
-             "parkour game", "games for kids", "Aly Kids Kingdom"],
+    "obby": ["obby", "obby game", "parkour", "lava obby", "obby gameplay", "gameplay", "obby challenge",
+             "parkour game", "platformer", "lava parkour"],
     "story": ["bedtime story", "bedtime stories for kids", "kids story", "story time", "read aloud", "picture book",
               "crayon drawing", "animated story", "stories for toddlers", "Aly Kids Kingdom"],
-    "asmr": ["satisfying video", "oddly satisfying", "asmr", "asmr for kids", "relaxing video", "satisfying animation",
-             "kids", "calm video", "Aly Kids Kingdom"],
+    "asmr": ["satisfying video", "oddly satisfying", "asmr", "asmr animation", "relaxing video", "satisfying animation",
+             "oddly satisfying video", "calm video", "satisfying sounds"],
 }
 
 
@@ -232,7 +232,7 @@ def make_obby(work_root, release=None, upload=False, seed=None, vertical=True):
     desc = (f"{n} runs, jumps and bounces through a floating block obby over hot lava! Trampolines, moving platforms, "
             f"swinging hammers and checkpoints. {res['stages']} stages and {res['deaths']} oopsies. Which part was your "
             "favorite?\n\nEvery level, character, sound and song is made by Aly Kids Kingdom.\n\n"
-            "#obby #parkour #kidsgaming #gameplay" + (" #shorts" if vertical else ""))
+            "#obby #parkour #gaming #gameplay" + (" #shorts" if vertical else ""))
     return _finish(kind, title, desc, out, thumb, res["length"], release, upload, {"format": "obby", "seed": seed})
 
 
@@ -257,7 +257,7 @@ def make_format_short(fmt, work_root, release=None, upload=False, seed=None):
     thumbs.thumbnail(res["thumb"], rng.choice(meta["thumb"]), "asmr", thumb, size=(config.SW, config.SH))
     title = rng.choice(meta["titles"]) + " #shorts"
     desc = (f"{meta['desc']}\n\nResult: {res['summary']}.\nMade by Aly Kids Kingdom, every animation and sound is "
-            "our own.\n\n#satisfying #asmr #kids #relaxing #shorts")
+            "our own.\n\n#satisfying #asmr #oddlysatisfying #relaxing #shorts")
     return _finish("short", title, desc, out, thumb, res["length"], release, upload, {"format": fmt, "seed": seed})
 
 
@@ -302,9 +302,9 @@ def make_mix_long(work_root, release=None, upload=False, seed=None):
                                             "-of", "default=nw=1:nk=1", str(out)]))
     thumb = work / "thumbnail.jpg"
     thumbs.thumbnail(thumb_src, rng.choice(["SO SATISFYING!", "RELAX AND WATCH", "WHO WINS?"]), "asmr", thumb)
-    title = rng.choice(["Most Satisfying ASMR Videos for Kids | {m} Minutes", "Relaxing Satisfying Animations | ASMR {m} Min",
+    title = rng.choice(["Most Satisfying ASMR Videos | {m} Minutes", "Relaxing Satisfying Animations | ASMR {m} Min",
                         "Satisfying Cleaning, Cutting and Sorting ASMR | {m} Minutes"]).format(m=int(length // 60))
     desc = ("Relax and watch! Power washing, soap cutting, ball sort, balls escaping spinning rings, a ball that grows "
             "every bounce, color battles and marble races, all with calm ASMR sounds.\n\nMade by Aly Kids Kingdom, every animation and sound is our own."
-            "\n\n#satisfying #asmr #kids #relaxing #marblerace")
+            "\n\n#satisfying #asmr #oddlysatisfying #relaxing #marblerace")
     return _finish("long", title, desc, out, thumb, length, release, upload, {"parts": len(parts), "seed": seed})

@@ -1,4 +1,4 @@
-"""Obby / parkour gameplay made in code, with live kids' commentary.
+"""Obby / parkour gameplay made in code, with live commentary.
 
 An original blocky hero runs through a floating-block obby over lava: gaps, trampolines, moving platforms,
 swinging hammers, kill bricks, coins and checkpoints. Sometimes it fails, falls in the lava, respawns at the
@@ -662,7 +662,7 @@ def make(out, work, seed, vertical=True, stages=None, minutes=None):
     plan = commentary(level, rng, name, long=not vertical)
     # voice
     os_voice = __import__("os").environ
-    os_voice.setdefault("VOICE", "en-US-AnaNeural")
+    os_voice.setdefault("VOICE", "en-US-AndrewNeural")
     os_voice.setdefault("VOICE_RATE", "+12%")
     sound = np.zeros(int(SR * (total + 2)), np.float32)
     caps = []

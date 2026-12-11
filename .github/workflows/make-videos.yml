@@ -88,12 +88,12 @@ jobs:
           ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ vars.ZERNIO_YOUTUBE_ACCOUNT_ID }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
-          VOICE: ${{ vars.VOICE || 'en-US-AnaNeural' }}
+          VOICE: ${{ vars.VOICE || 'en-US-AndrewNeural' }}
           SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '3' }}
           LONGS_PER_DAY: ${{ vars.LONGS_PER_DAY || '2' }}
           LONG_MINUTES: ${{ vars.LONG_MINUTES || '15' }}
           GAME_AUDIO_VOLUME: ${{ vars.GAME_AUDIO_VOLUME || '0.0' }}
-          MADE_FOR_KIDS: ${{ vars.MADE_FOR_KIDS || 'true' }}
+          MADE_FOR_KIDS: ${{ vars.MADE_FOR_KIDS || 'false' }}
           UPLOAD: ${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.upload }}
         run: |
           set -o pipefail
