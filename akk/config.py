@@ -56,7 +56,9 @@ VOICE_RATE = os.environ.get("VOICE_RATE", "+8%")
 VOICE_PITCH = os.environ.get("VOICE_PITCH", "+0Hz")
 GEMINI_VOICE = os.environ.get("GEMINI_VOICE", "Puck")   # upbeat
 
-MADE_FOR_KIDS = os.environ.get("MADE_FOR_KIDS", "true").lower() != "false"
+# General-audience content (satisfying ASMR, marble races, obby gameplay): NOT "made for kids".
+# Made-for-kids videos get almost no Shorts/recommendation reach. Set MADE_FOR_KIDS=true only for kid-directed videos.
+MADE_FOR_KIDS = os.environ.get("MADE_FOR_KIDS", "false").lower() == "true"
 
 W, H = 1920, 1080          # long videos
 SW, SH = 1080, 1920        # Shorts
