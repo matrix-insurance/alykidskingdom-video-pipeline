@@ -103,6 +103,7 @@ jobs:
             LINE="$(head -n1 triggers/run.txt | sed 's/^#.*//')"; CMD="$(echo $LINE | awk '{print $1}')"; GAME="$(echo $LINE | awk '{print $2}')"
             if [ -z "$CMD" ]; then echo "trigger file has no command"; exit 0; fi
           fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f PAUSED ]; then echo "Daily uploads paused (delete PAUSED to resume)"; exit 0; fi
           python -u -m akk.main --cmd "${CMD:-DAILY}" --game "$GAME" 2>&1 | tee logs/last-run.log
 
       - name: Keep the videos for 2 days (download from this run)
