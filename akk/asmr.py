@@ -417,8 +417,9 @@ FORMATS = {"ring": ring_escape, "grow": growing_ball, "battle": color_battle}
 
 
 def _more():
-    from . import asmr2
+    from . import asmr2, smash
     FORMATS.update(asmr2.FORMATS)
+    FORMATS.update(smash.FORMATS)
 
 
 _more()

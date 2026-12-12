@@ -186,7 +186,21 @@ FORMAT_META.update({
                         "Ball Sort Puzzle Solved, So Satisfying"], "thumb": ["SORT IT!", "SO SATISFYING"],
              "desc": "Colorful balls hop from tube to tube until every tube has one color. Soft pop sounds."},
 })
-ALL_FORMATS = ["ring", "grow", "battle", "wash", "cut", "sort", "marble"]
+FORMAT_META.update({
+    "stairs": {"titles": ["Glass Bottles Falling Down the Stairs ASMR", "Will It Break? Glass vs Stairs",
+                          "Glass Jars Down the Stairs, So Satisfying!"], "thumb": ["WILL IT BREAK?", "SMASH!"],
+               "desc": "Glass bottles, jars, bulbs and vases tumble down a long staircase, clink by clink, and shatter "
+                       "at the bottom. Real physics, real glass ASMR sounds."},
+    "press": {"titles": ["Hydraulic Press vs Glass, Jelly and Cans ASMR", "Satisfying Hydraulic Press Crushing",
+                         "What Happens Under a Hydraulic Press?"], "thumb": ["CRUSH!", "PRESS IT!"],
+              "desc": "A hydraulic press slowly crushes glass balls, jelly cubes, soda cans, wooden blocks, clay and "
+                      "crayons. Crunchy, squishy, smashing ASMR."},
+    "domino": {"titles": ["Satisfying Domino Chain ASMR", "Watch Every Domino Fall!", "Long Domino Run, Clack Clack Clack"],
+               "thumb": ["ALL FALL!", "DOMINOES!"],
+               "desc": "A long colourful domino chain falls step by step. Relaxing wooden clack ASMR."},
+})
+ALL_FORMATS = ["stairs", "press", "domino", "ring", "grow", "battle", "wash", "cut", "sort", "marble"]
+NEW_FORMATS = ["stairs", "press", "domino"]
 
 
 def make_story_short(work_root, release=None, upload=False, seed=None):
