@@ -368,6 +368,14 @@ def main():
         youtube.channel()
     elif cmd == "DRYRUN":
         dryrun()
+    elif cmd == "MANUAL":  # --game <folder in manual/>: upload a finished film (video.mp4, thumb.jpg, meta.json) and publish it now
+        import json
+        from . import upload as zu
+        d = config.ROOT / "manual" / a.game.strip()
+        meta = json.loads((d / "meta.json").read_text())
+        post_id, url = zu.upload(str(d / "video.mp4"), str(d / "thumb.jpg"), meta["title"], meta["description"],
+                                 meta.get("tags", []), None, meta.get("category", "1"))
+        print("MANUAL upload:", meta["title"], "| zernio post", post_id, "|", url or "(YouTube still processing)")
     else:
         raise SystemExit(f"Unknown command {cmd}")
 
