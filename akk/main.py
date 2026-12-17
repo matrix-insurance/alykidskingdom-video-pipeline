@@ -373,8 +373,22 @@ def main():
         from . import upload as zu
         d = config.ROOT / "manual" / a.game.strip()
         meta = json.loads((d / "meta.json").read_text())
-        post_id, url = zu.upload(str(d / "video.mp4"), str(d / "thumb.jpg"), meta["title"], meta["description"],
-                                 meta.get("tags", []), None, meta.get("category", "1"))
+        video = d / "video.mp4"
+        if not video.exists():  # GitHub refuses files over 100 MB, so a long film is committed in parts
+            parts = sorted(d.glob("video.mp4.part*"))
+            if not parts:
+                raise SystemExit(f"No video.mp4 or video.mp4.part* in {d}")
+            video = config.ROOT / "work" / f"manual-{d.name}.mp4"
+            video.parent.mkdir(parents=True, exist_ok=True)
+            with open(video, "wb") as out:
+                for p in parts:
+                    out.write(p.read_bytes())
+            print("Joined", len(parts), "parts:", video.stat().st_size, "bytes")
+            want = meta.get("video_bytes")
+            if want and video.stat().st_size != want:
+                raise SystemExit(f"Joined video is {video.stat().st_size} bytes, expected {want}")
+        post_id, url = zu.upload(str(video), str(d / "thumb.jpg"), meta["title"], meta["description"],
+                                 meta.get("tags", []), None, meta.get("category", "1"), meta.get("madeForKids"))
         print("MANUAL upload:", meta["title"], "| zernio post", post_id, "|", url or "(YouTube still processing)")
     else:
         raise SystemExit(f"Unknown command {cmd}")

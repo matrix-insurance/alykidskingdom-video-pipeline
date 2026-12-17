@@ -59,7 +59,7 @@ def _put(path, content_type):
     return pre["publicUrl"]
 
 
-def upload(video, thumb, title, description, tags, scheduled_for=None, category="20"):
+def upload(video, thumb, title, description, tags, scheduled_for=None, category="20", made_for_kids=None):
     account = youtube_account_id()
     print("Uploading media to Zernio")
     video_url = _put(video, "video/mp4")
@@ -75,7 +75,7 @@ def upload(video, thumb, title, description, tags, scheduled_for=None, category=
                 "title": title[:100],
                 "visibility": os.environ.get("YT_VISIBILITY", "private"),
                 "categoryId": category,  # 20 Gaming, 1 Film & Animation
-                "madeForKids": config.MADE_FOR_KIDS,
+                "madeForKids": config.MADE_FOR_KIDS if made_for_kids is None else bool(made_for_kids),  # a film can override the channel default
                 "containsSyntheticMedia": False,  # code-made animation (clearly not real footage); only the narration voice is synthetic
             },
         }],
